@@ -1,0 +1,324 @@
+<<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Baowend-Nigri Telecom - Catalogue Officiel Premium</title>
+    <style>
+        :root {
+            --primary: #ff9800;
+            --primary-glow: rgba(255, 152, 0, 0.4);
+            --bg-overlay: rgba(10, 10, 15, 0.9);
+            --card-bg: rgba(255, 255, 255, 0.06);
+            --text: #ffffff;
+            --text-muted: #bbbbbb;
+            --whatsapp: #25D366;
+        }
+
+        /* Arrière-plan immersif utilisant la photo de la gérante */
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-image: linear-gradient(var(--bg-overlay), var(--bg-overlay)), url('assets/images/IMG-20260718-WA0086.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        /* En-tête */
+        header {
+            background: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-bottom: 3px solid var(--primary);
+            padding: 35px 20px;
+            text-align: center;
+        }
+
+        .logo-main {
+            font-size: 2.8em;
+            font-weight: 900;
+            color: var(--primary);
+            margin: 0;
+            letter-spacing: 3px;
+            text-shadow: 0 4px 15px rgba(255, 152, 0, 0.4);
+        }
+
+        .badge-city {
+            display: inline-block;
+            background: rgba(255, 152, 0, 0.15);
+            border: 1px solid var(--primary);
+            padding: 6px 20px;
+            border-radius: 30px;
+            font-size: 0.95em;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        /* Tableau de Bord d'Accueil */
+        .dashboard-welcome {
+            max-width: 750px;
+            margin: 40px auto;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border-radius: 24px;
+            padding: 35px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+            box-sizing: border-box;
+        }
+
+        .dashboard-welcome h2 {
+            color: var(--primary);
+            font-size: 1.8em;
+            margin-top: 0;
+            border-bottom: 1px solid rgba(255, 152, 0, 0.2);
+            padding-bottom: 10px;
+        }
+
+        .welcome-text {
+            font-size: 1.1em;
+            line-height: 1.7;
+            color: #e0e0e0;
+        }
+
+        /* Structure d'affichage strictement verticale */
+        .showcase-vertical {
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 60px;
+        }
+
+        .section-title {
+            font-size: 2em;
+            text-align: center;
+            margin: 40px 0;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Bloc Produit */
+        .product-block {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 24px;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .product-block:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px var(--primary-glow);
+        }
+
+        .img-large-wrapper {
+            width: 100%;
+            height: 520px;
+            position: relative;
+            background: #09090d;
+        }
+
+        .img-large-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .cat-tag {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.85);
+            color: var(--primary);
+            padding: 6px 16px;
+            font-size: 0.8em;
+            font-weight: bold;
+            border-radius: 30px;
+            border: 1px solid var(--primary);
+        }
+
+        .details-block {
+            padding: 35px;
+            text-align: center;
+        }
+
+        .product-title {
+            font-size: 1.7em;
+            margin: 0 0 15px 0;
+            font-weight: 800;
+            color: #fff;
+        }
+
+        .product-desc {
+            font-size: 1.05em;
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin: 0 0 30px 0;
+        }
+
+        /* Bouton WhatsApp avec Geste de la main animé */
+        .btn-whatsapp-order {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: #fff;
+            text-decoration: none;
+            padding: 16px 35px;
+            border-radius: 50px;
+            font-size: 1.1em;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            gap: 12px;
+        }
+
+        .btn-whatsapp-order:hover {
+            background: var(--primary);
+            color: #000;
+            box-shadow: 0 10px 25px rgba(255, 152, 0, 0.4);
+        }
+
+        /* Animation de la main qui clique */
+        .clicking-hand {
+            font-size: 1.3em;
+            animation: pushFinger 0.8s infinite alternate;
+        }
+
+        @keyframes pushFinger {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.2) translateY(-2px); }
+        }
+
+        /* Pied de page */
+        footer {
+            background: #07070a;
+            padding: 50px 20px;
+            text-align: center;
+            margin-top: 100px;
+            border-top: 1px solid rgba(255, 152, 0, 0.2);
+        }
+
+        .footer-phone {
+            font-size: 1.4em;
+            color: var(--primary);
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        @media (max-width: 768px) {
+            .logo-main { font-size: 1.9em; }
+            .img-large-wrapper { height: 400px; }
+            .product-title { font-size: 1.4em; }
+            .btn-whatsapp-order { width: 100%; box-sizing: border-box; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1 class="logo-main">BAOWEND-NIGRI TELECOM</h1>
+        <div class="badge-city">📍 EXCELLENCE PREMIUM - KOUDOUGOU</div>
+    </header>
+
+    <!-- TABLEAU DE BORD EXPLICATIF -->
+    <section class="dashboard-welcome">
+        <h2>👋 Tableau de Bord & Vision Globale</h2>
+        <p class="welcome-text">
+            Chers clients, notre vitrine adopte un standard d'affichage de classe internationale. En arrière-plan, vous pouvez apprécier notre comptoir central géré avec rigueur. 
+            <br><br>
+            **Ce que vous voyez dans notre stock :** Nous avons classé verticalement l'ensemble de nos arrivages. Vous trouverez d'abord nos smartphones haut de gamme (Tecno POP, Oale Camon), suivis de notre pôle dédié à l'autonomie énergétique (projecteurs solaires longue portée, réglettes LED basse consommation et chargeurs de masse). Enfin, découvrez notre rayon acoustique et connectique (power banks haute capacité de 30 000 à 40 000 mAh, écouteurs de sport, casques lumineux et câbles tressés renforcés). 
+            <br><br>
+            Suivez le guide visuel 👆 sous chaque produit pour ouvrir un canal de discussion instantané et valider votre commande !
+        </p>
+    </section>
+
+    <!-- GRILLE DE DEFILEMENT UNIQUEMENT VERTICALE -->
+    <main class="showcase-vertical" id="gallery-target"></main>
+
+    <footer>
+        <p>© 2026 Baowend-Nigri Telecom - Leader de la connectique et de l'innovation à Koudougou.</p>
+        <div class="footer-phone">
+            📞 Service Commercial WhatsApp : +226 76 17 47 44 / +226 70 41 83 43
+        </div>
+    </footer>
+
+    <script>
+        const globalPhone = "22676174744";
+
+        // Liste contenant la totalité des 33 images synchronisées avec vos fichiers réels
+        const itemsList = [
+            { src: "assets/images/IMG-20260718-WA0068.jpg", cat: "PRODUIT 01", title: "Gamme Accessoires Référence 68", desc: "Équipement technologique de pointe, sélectionné pour sa durabilité et ses performances optimales au quotidien." },
+            { src: "assets/images/IMG-20260718-WA0069.jpg", cat: "PRODUIT 02", title: "Gamme Accessoires Référence 69", desc: "Solution de connectique avancée, idéale pour assurer une transmission stable et sécurisée de l'énergie." },
+            { src: "assets/images/IMG-20260718-WA0070.jpg", cat: "PRODUIT 03", title: "Gamme Accessoires Référence 70", desc: "Composant d'origine certifié, testé rigoureusement par nos techniciens pour répondre à vos exigences." },
+            { src: "assets/images/IMG-20260718-WA0071.jpg", cat: "PRODUIT 04", title: "Gamme Accessoires Référence 71", desc: "Équipement premium offrant une compatibilité universelle avec les smartphones de dernière génération." },
+            { src: "assets/images/IMG-20260718-WA0072.jpg", cat: "PRODUIT 05", title: "Gamme Accessoires Référence 72", desc: "Technologie innovante compacte, conçue pour un confort d'utilisation maximal et une efficacité accrue." },
+            { src: "assets/images/IMG-20260718-WA0073.jpg", cat: "PRODUIT 06", title: "Gamme Accessoires Référence 73", desc: "Matériel haute fidélité garantissant une protection et une longévité exemplaires pour vos appareils." },
+            { src: "assets/images/IMG-20260718-WA0074.jpg", cat: "PRODUIT 07", title: "Gamme Accessoires Référence 74", desc: "Accessoire de choix indispensable, parfait pour optimiser et compléter votre écosystème mobile." },
+            { src: "assets/images/IMG-20260718-WA0075.jpg", cat: "PRODUIT 08", title: "Gamme Accessoires Référence 75", desc: "Élément robuste conçu pour résister aux contraintes du quotidien tout en conservant son élégance." },
+            { src: "assets/images/IMG-20260718-WA0076.jpg", cat: "PRODUIT 09", title: "Enseigne Officielle Baowend-Nigri", desc: "Votre point de vente de référence à Koudougou pour la qualité, la transparence et le service après-vente." },
+            { src: "assets/images/IMG-20260718-WA0077.jpg", cat: "PRODUIT 10", title: "Gamme Accessoires Référence 77", desc: "Technologie fiable offrant d'excellentes capacités d'intégration pour vos besoins professionnels." },
+            { src: "assets/images/IMG-20260718-WA0078.jpg", cat: "PRODUIT 11", title: "Gamme Accessoires Référence 78", desc: "Dispositif sécurisé doté d'une isolation thermique de premier ordre pour des charges sereines." },
+            { src: "assets/images/IMG-20260718-WA0079.jpg", cat: "SOLAIRE", title: "Projecteur Solaire Autonome 60W", desc: "Éclairage extérieur haute puissance avec panneau photovoltaïque déporté et télécommande multifonction." },
+            { src: "assets/images/IMG-20260718-WA0080.jpg", cat: "SOLAIRE", title: "Réglette LED Solaire T8 12V", desc: "Idéal pour l'illumination économique de vos pièces, conçu par SUNAFRICA pour une efficacité énergétique maximale." },
+            { src: "assets/images/IMG-20260718-WA0081.jpg", cat: "CONNECTIQUE", title: "Câbles Réseau itel CablePulse", desc: "Lots de câbles de charge ultra-rapides délivrant 2.4A de puissance pour un rafraîchissement rapide des batteries." },
+            { src: "assets/images/IMG-20260718-WA0082.jpg", cat: "LABO", title: "Station Technique d'Alimentation", desc: "Banc de charge de masse et de régulation électrique pour la maintenance de vos batteries." },
+            { src: "assets/images/IMG-20260718-WA0083.jpg", cat: "AUDIO", title: "Haut-parleur Radio Solaire Bluetooth", desc: "Enceinte sans fil avec panneau solaire dorsal intégré, antenne déployable et lecteur multimédia autonome." },
+            { src: "assets/images/IMG-20260718-WA0084.jpg", cat: "AUDIO", title: "Écouteurs Pro 5s Sans Fil", desc: "Rendu sonore limpide avec boîtier de transport intelligent affichant le statut d'appairage sans fil." },
+            { src: "assets/images/IMG-20260718-WA0085.jpg", cat: "AUDIO", title: "Écouteurs Intra itel Haute Définition", desc: "Modèle filaire haut de gamme avec isolation sonore passive, télécommande filaire et micro intégré." },
+            { src: "assets/images/IMG-20260718-WA0086.jpg", cat: "BOUTIQUE", title: "Comptoir Central & Accueil Gérance", desc: "Découvrez notre cadre professionnel chaleureux conçu pour vous offrir une expérience d'achat unique." },
+            { src: "assets/images/IMG-20260718-WA0087.jpg", cat: "PRODUIT 20", title: "Gamme Accessoires Référence 87", desc: "Solution ergonomique avancée pour optimiser la prise en main et l'efficacité de vos outils." },
+            { src: "assets/images/IMG-20260718-WA0088.jpg", cat: "PRODUIT 21", title: "Gamme Accessoires Référence 88", desc: "Dispositif haute longévité sélectionné parmi les plus grandes marques d'accessoires mobiles." },
+            { src: "assets/images/IMG-20260718-WA0089.jpg", cat: "AUDIO", title: "Tour de Cou Bluetooth JBL K-605", desc: "Idéal pour le sport avec son autonomie prolongée et son affichage numérique LED de batterie." },
+            { src: "assets/images/IMG-20260718-WA0090.jpg", cat: "AUDIO", title: "Casque Enfant Lumineux STN-28", desc: "Casque pliable sans fil doté d'oreilles de chat rétroéclairées par des LED RGB dynamiques." },
+            { src: "assets/images/IMG-20260718-WA0091.jpg", cat: "ATELIER", title: "Espace Maintenance & Diagnostics", desc: "Notre atelier de précision pour résoudre rapidement toutes vos pannes matérielles et logicielles." },
+            { src: "assets/images/IMG-20260718-WA0092.jpg", cat: "CONNECTIQUE", title: "Câbles Renforcés Nylon Tressé", desc: "Sélection de cordons USB haute résistance pour éviter les ruptures de câbles au niveau des connecteurs." },
+            { src: "assets/images/IMG-20260718-WA0093.jpg", cat: "AUDIO", title: "Écouteurs Sport Wimax WM17B-7", desc: "Modèle tour de cou ultra-léger de teinte orange pour une visibilité stylisée pendant vos sessions sportives." },
+            { src: "assets/images/IMG-20260718-WA0094.jpg", cat: "CONNECTIQUE", title: "Câble Transparent Fast-Charge 100W", desc: "Design futuriste révélant la puce intelligente de contrôle de tension pour préserver vos circuits." },
+            { src: "assets/images/IMG-20260718-WA0095.jpg", cat: "ÉNERGIE", title: "Power Bank HEPU 40 000 mAh", desc: "Grande réserve d'autonomie de 22.5W avec écran numérique et 4 cordons de charge universels intégrés." },
+            { src: "assets/images/IMG-20260718-WA0096.jpg", cat: "ÉNERGIE", title: "Bloc Secteur itel ChargerLite 12W", desc: "Adaptateur mural compact délivrant un ampérage régulé et stable de 2.4A contre les surtensions." },
+            { src: "assets/images/IMG-20260718-WA0097.jpg", cat: "ÉNERGIE", title: "Power Bank HEPU 30 000 mAh", desc: "Compagnon idéal pour vos longs déplacements, garantissant l'alimentation de tous vos écrans." },
+            { src: "assets/images/IMG-20251121-WA0076.jpg", cat: "PRODUIT 31", title: "Enseigne Commerciale Alternative", desc: "Garantie de service et disponibilité continue pour nos partenaires et clients à Koudougou." },
+            { src: "assets/images/IMG-20260428-WA0008.jpg", cat: "PRODUIT 32", title: "Fiche Technique Smartphone Référence 08", desc: "Écran fluide de haute qualité et connectivité optimisée pour les applications de messagerie." },
+            { src: "assets/images/IMG-20260428-WA0009.jpg", cat: "PRODUIT 33", title: "Fiche Technique Smartphone Référence 09", desc: "Espace de stockage confortable pour sauvegarder toutes vos vidéos, photos et documents professionnels." }
+        ];
+
+        const outputNode = document.getElementById('gallery-target');
+
+        // Injection strictement verticale
+        itemsList.forEach(product => {
+            const encodedMsg = encodeURIComponent(`Bonjour Baowend-Nigri Telecom,\nJe souhaite commander l'article suivant : ${product.title}\nCatégorie : ${product.cat}`);
+            const waLink = `https://wa.me/${globalPhone}?text=${encodedMsg}`;
+
+            const card = document.createElement('div');
+            card.className = 'product-block';
+
+            card.innerHTML = `
+                <div class="img-large-wrapper">
+                    <img src="${product.src}" alt="${product.title}" onerror="this.onerror=null; this.src='https://placehold.co/700x520?text=Vérifier+le+nom+du+fichier+image';">
+                    <div class="cat-tag">${product.cat}</div>
+                </div>
+                <div class="details-block">
+                    <h3 class="product-title">${product.title}</h3>
+                    <p class="product-desc">${product.desc}</p>
+                    <a href="${waLink}" target="_blank" class="btn-whatsapp-order">
+                        <span class="clicking-hand">👆</span> Cliquez ici pour commander sur WhatsApp
+                    </a>
+                </div>
+            `;
+            outputNode.appendChild(card);
+        });
+    </script>
+</body>
+</html>
